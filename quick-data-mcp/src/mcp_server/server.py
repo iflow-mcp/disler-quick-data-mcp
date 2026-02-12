@@ -15,7 +15,6 @@ from typing import List, Optional, Dict, Any
 # Create the FastMCP server instance
 mcp = FastMCP(
     name=settings.server_name,
-    version=settings.version,
     dependencies=["pydantic>=2.0.0", "pandas>=2.2.3", "plotly>=6.1.2"]
 )
 
@@ -203,7 +202,6 @@ async def execute_custom_analytics_code(dataset_name: str, python_code: str) -> 
     if 'sales' in df.columns and 'date' in df.columns:
         monthly_sales = df.groupby(pd.to_datetime(df['date']).dt.to_period('M'))['sales'].sum()
         print("Monthly sales trend:")
-        print(monthly_sales)
     ```
     
     Args:
